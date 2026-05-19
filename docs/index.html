@@ -249,23 +249,6 @@
       </div>
     </section>
 
-    <!-- Deployment trend -->
-    <section class="section" aria-labelledby="trend-h">
-      <div class="section-head">
-        <div>
-          <h2 id="trend-h" class="section-title">Deployments & Incidents</h2>
-          <p class="section-sub">日次デプロイ数と発生したインシデント</p>
-        </div>
-        <div class="legend">
-          <span class="legend-item"><i class="dot dot-cyan"></i>Deploys</span>
-          <span class="legend-item"><i class="dot dot-red"></i>Incidents</span>
-        </div>
-      </div>
-      <div class="chart-wrap chart-tall">
-        <canvas id="deploys-chart"></canvas>
-      </div>
-    </section>
-
     <!-- 顧客価値 (Outcomes) -->
     <section class="section" aria-labelledby="outcomes-h">
       <div class="section-head">
@@ -437,69 +420,6 @@
       </article>
     </section>
 
-    <!-- Teams table -->
-    <section class="section" aria-labelledby="teams-h">
-      <div class="section-head">
-        <div>
-          <h2 id="teams-h" class="section-title">Teams Overview</h2>
-          <p class="section-sub">チーム別のスナップショット</p>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="data">
-          <thead>
-            <tr>
-              <th>Team</th>
-              <th>Deploys / wk</th>
-              <th>Lead Time</th>
-              <th>CFR</th>
-              <th>MTTR</th>
-              <th>DevEx</th>
-              <th>Trend (30d)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="team-dot dot-cyan"></span>Platform</td>
-              <td class="num">58</td>
-              <td class="num">1.4d</td>
-              <td class="num good">2.1%</td>
-              <td class="num">42m</td>
-              <td><span class="pill pill-good">4.4</span></td>
-              <td><canvas class="spark" data-spark="t1" height="28"></canvas></td>
-            </tr>
-            <tr>
-              <td><span class="team-dot dot-purple"></span>Web</td>
-              <td class="num">47</td>
-              <td class="num">2.1d</td>
-              <td class="num">4.0%</td>
-              <td class="num">1.1h</td>
-              <td><span class="pill pill-good">4.2</span></td>
-              <td><canvas class="spark" data-spark="t2" height="28"></canvas></td>
-            </tr>
-            <tr>
-              <td><span class="team-dot dot-green"></span>Mobile</td>
-              <td class="num">23</td>
-              <td class="num">3.8d</td>
-              <td class="num warn">6.2%</td>
-              <td class="num">2.4h</td>
-              <td><span class="pill pill-warn">3.5</span></td>
-              <td><canvas class="spark" data-spark="t3" height="28"></canvas></td>
-            </tr>
-            <tr>
-              <td><span class="team-dot dot-amber"></span>Data</td>
-              <td class="num">31</td>
-              <td class="num">2.7d</td>
-              <td class="num">3.9%</td>
-              <td class="num">1.6h</td>
-              <td><span class="pill pill-good">4.0</span></td>
-              <td><canvas class="spark" data-spark="t4" height="28"></canvas></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
