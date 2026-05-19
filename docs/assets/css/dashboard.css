@@ -507,10 +507,75 @@ a:hover {
   background: linear-gradient(90deg, var(--cyan), var(--purple));
   border-radius: inherit;
 }
+.score-val small {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-left: 2px;
+}
 .score-meta {
   color: var(--text-mute);
   font-size: 11px;
   font-family: var(--mono);
+}
+
+/* ---------- Latency stacked percentiles ---------- */
+.kpi-full {
+  grid-column: 1 / -1;
+}
+.kpi-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-mute);
+}
+.latency-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.latency-stack > li {
+  display: grid;
+  grid-template-columns: 48px 1fr 96px;
+  align-items: center;
+  gap: 14px;
+}
+.latency-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+.latency-tag.warn {
+  color: var(--amber);
+}
+.bar-thin {
+  margin: 0;
+  height: 8px;
+}
+.bar-thin.warn > span {
+  background: linear-gradient(90deg, var(--amber), var(--red));
+}
+.latency-val {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+  text-align: right;
+}
+.latency-val.warn {
+  color: var(--amber);
+}
+.latency-val small {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-left: 2px;
 }
 
 /* ---------- Table ---------- */
