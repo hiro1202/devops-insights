@@ -10,7 +10,7 @@ DORA Metrics は、DevOps Research and Assessment(**DORA**)チームが長年の
 | --- | --- | --- |
 | **デプロイ頻度**(Deployment Frequency) | 一定期間内のデプロイ回数、またはデプロイ間隔 | スループット |
 | **変更のリードタイム**(Change Lead Time) | 変更が commit されてから本番環境にデプロイされるまでの時間 | スループット |
-| **デプロイ復旧時間**(Deployment Recovery Time) | 即時対応が必要となった失敗デプロイから復旧するまでの時間 | スループット |
+| **デプロイ復旧時間**(Failed Deployment Recovery Time) | 即時対応が必要となった失敗デプロイから復旧するまでの時間 | スループット |
 | **変更失敗率**(Change Fail Rate) | デプロイ後に即時対応(ロールバックやホットフィックスなど)が必要となった割合 | 安定性 |
 | **デプロイ手戻り率**(Deployment Rework Rate) | 本番のインシデントが原因で発生した計画外デプロイの割合 | 安定性 |
 
@@ -36,7 +36,7 @@ DORA Metrics は、DevOps Research and Assessment(**DORA**)チームが長年の
 
 ---
 
-## ③ デプロイ復旧時間(Deployment Recovery Time)
+## ③ デプロイ復旧時間(Failed Deployment Recovery Time)
 
 失敗したデプロイからどれだけ早く立ち直れるかを測る、**スループット**の指標。
 

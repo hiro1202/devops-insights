@@ -14,7 +14,7 @@
 
 - デプロイ頻度(Deployment Frequency)
 - 変更のリードタイム(Change Lead Time)
-- デプロイ復旧時間(Deployment Recovery Time)
+- デプロイ復旧時間(Failed Deployment Recovery Time)
 - PR サイクルタイム(PR Cycle Time) — PR が開かれてからマージされるまでの時間
 
 ### 安定性(Stability)
