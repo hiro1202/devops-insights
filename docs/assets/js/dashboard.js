@@ -390,7 +390,7 @@
     });
   }
 
-  // Burn-rate gauge: car-speedometer style. 0–100% consumption progress.
+  // Burn-rate gauge: car-speedometer style. 0–200% consumption progress.
   // Higher value = more budget consumed = worse. 100% = SLO violated.
   const burnRateCanvas = document.getElementById("burn-rate-chart");
   if (burnRateCanvas) {
@@ -488,7 +488,7 @@
             ctx.restore();
           },
         },
-        // Scale labels (0% / 100% at endpoints) + big current % below the gauge.
+        // Scale labels (0% / gaugeMax at endpoints) + big current % below the gauge.
         {
           id: "gaugeText",
           afterDraw(chart) {
@@ -502,14 +502,14 @@
 
             ctx.save();
 
-            // 0% / 100% just outside the arc on the flat side.
+            // 0% / gaugeMax just outside the arc on the flat side.
             ctx.fillStyle = color.textDim;
             ctx.font = `500 11px ${Chart.defaults.font.family}`;
             ctx.textBaseline = "middle";
             ctx.textAlign = "right";
             ctx.fillText("0%", cx - outerR - 4, cy);
             ctx.textAlign = "left";
-            ctx.fillText("100%", cx + outerR + 4, cy);
+            ctx.fillText(`${gaugeMax}%`, cx + outerR + 4, cy);
 
             // Big current % below the pivot — never overlaps the needle.
             ctx.textAlign = "center";
