@@ -74,13 +74,11 @@
             <span class="kpi-label">デプロイ頻度</span>
             <span class="badge badge-elite">Elite</span>
           </header>
-          <div class="kpi-value">
-            42<span class="kpi-unit">/ week</span>
-          </div>
-          <footer class="kpi-foot">
+          <div class="kpi-row">
+            <div class="kpi-value">6<span class="kpi-unit">/ 日</span></div>
             <span class="delta up">▲ 12%</span>
-            <canvas class="spark" data-spark="deploy" height="36"></canvas>
-          </footer>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="deploy" height="36"></canvas></div>
         </article>
 
         <article class="kpi" data-trend="down-good">
@@ -88,13 +86,11 @@
             <span class="kpi-label">変更のリードタイム</span>
             <span class="badge badge-high">High</span>
           </header>
-          <div class="kpi-value">
-            2.3<span class="kpi-unit">days</span>
+          <div class="kpi-row">
+            <div class="kpi-value">14<span class="kpi-unit">時間</span></div>
+            <span class="delta down good">▼ 2時間</span>
           </div>
-          <footer class="kpi-foot">
-            <span class="delta down good">▼ 0.4d</span>
-            <canvas class="spark" data-spark="lead" height="36"></canvas>
-          </footer>
+          <div class="kpi-spark"><canvas class="spark" data-spark="lead" height="36"></canvas></div>
         </article>
 
         <article class="kpi" data-trend="down-good">
@@ -102,26 +98,22 @@
             <span class="kpi-label">デプロイ失敗からの復旧時間</span>
             <span class="badge badge-elite">Elite</span>
           </header>
-          <div class="kpi-value">
-            1.2<span class="kpi-unit">hours</span>
+          <div class="kpi-row">
+            <div class="kpi-value">1.2<span class="kpi-unit">時間</span></div>
+            <span class="delta down good">▼ 15分</span>
           </div>
-          <footer class="kpi-foot">
-            <span class="delta down good">▼ 15m</span>
-            <canvas class="spark" data-spark="mttr" height="36"></canvas>
-          </footer>
+          <div class="kpi-spark"><canvas class="spark" data-spark="mttr" height="36"></canvas></div>
         </article>
 
         <article class="kpi" data-trend="down-good">
           <header class="kpi-head">
             <span class="kpi-label">PR サイクルタイム</span>
           </header>
-          <div class="kpi-value">
-            2.8<span class="kpi-unit">hours</span>
+          <div class="kpi-row">
+            <div class="kpi-value">2.8<span class="kpi-unit">時間</span></div>
+            <span class="delta down good">▼ 0.6時間</span>
           </div>
-          <footer class="kpi-foot">
-            <span class="delta down good">▼ 0.6h</span>
-            <canvas class="spark" data-spark="pr" height="36"></canvas>
-          </footer>
+          <div class="kpi-spark"><canvas class="spark" data-spark="pr" height="36"></canvas></div>
         </article>
       </div>
     </section>
@@ -141,26 +133,22 @@
             <span class="kpi-label">変更失敗率</span>
             <span class="badge badge-high">High</span>
           </header>
-          <div class="kpi-value">
-            4.1<span class="kpi-unit">%</span>
-          </div>
-          <footer class="kpi-foot">
+          <div class="kpi-row">
+            <div class="kpi-value">4.1<span class="kpi-unit">%</span></div>
             <span class="delta down good">▼ 0.8pt</span>
-            <canvas class="spark" data-spark="cfr" height="36"></canvas>
-          </footer>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="cfr" height="36"></canvas></div>
         </article>
 
         <article class="kpi" data-trend="down-good">
           <header class="kpi-head">
             <span class="kpi-label">デプロイ手戻り率</span>
           </header>
-          <div class="kpi-value">
-            3.5<span class="kpi-unit">%</span>
-          </div>
-          <footer class="kpi-foot">
+          <div class="kpi-row">
+            <div class="kpi-value">3.5<span class="kpi-unit">%</span></div>
             <span class="delta down good">▼ 1.2pt</span>
-            <canvas class="spark" data-spark="rework" height="36"></canvas>
-          </footer>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="rework" height="36"></canvas></div>
         </article>
       </div>
     </section>
@@ -179,48 +167,65 @@
           <header class="kpi-head">
             <span class="kpi-label">可用性</span>
           </header>
-          <div class="kpi-value">
-            99.95<span class="kpi-unit">%</span>
-          </div>
-          <footer class="kpi-foot">
+          <div class="kpi-row">
+            <div class="kpi-value">99.95<span class="kpi-unit">%</span></div>
             <span class="delta up good">▲ 0.02pt</span>
-          </footer>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="availability" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head">
             <span class="kpi-label">エラー率</span>
           </header>
-          <div class="kpi-value">
-            0.08<span class="kpi-unit">%</span>
-          </div>
-          <footer class="kpi-foot">
+          <div class="kpi-row">
+            <div class="kpi-value">0.08<span class="kpi-unit">%</span></div>
             <span class="delta down good">▼ 0.03pt</span>
-          </footer>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="errRate" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head">
             <span class="kpi-label">インシデント件数</span>
           </header>
-          <div class="kpi-value">
-            3<span class="kpi-unit">/ 30d</span>
+          <div class="kpi-row">
+            <div class="kpi-value">3<span class="kpi-unit">件 / 30日</span></div>
+            <span class="delta down good">▼ 2件</span>
           </div>
-          <footer class="kpi-foot">
-            <span class="delta down good">▼ 2</span>
-          </footer>
+          <div class="kpi-spark"><canvas class="spark" data-spark="incidentsCum" height="36"></canvas></div>
         </article>
 
-        <article class="kpi">
+        <article class="kpi kpi-full">
           <header class="kpi-head">
-            <span class="kpi-label">エラーバジェット残高</span>
+            <span class="kpi-label">エラーバジェット</span>
+            <span class="kpi-sub">過去 30 日 ・ 残り 26% ・ 現在のバーンレート 35%</span>
           </header>
-          <div class="kpi-value">
-            68<span class="kpi-unit">%</span>
+          <div class="error-budget-grid">
+            <div class="error-budget-chart">
+              <div class="error-budget-chart-head">
+                <span class="error-budget-chart-title">バーンダウン (残量 %)</span>
+                <span class="error-budget-chart-sub">障害ごとに階段状に減少 ・ 0% で SLO 違反</span>
+              </div>
+              <div class="error-budget-chart-body">
+                <canvas id="burn-down-chart"></canvas>
+              </div>
+            </div>
+            <div class="error-budget-chart">
+              <div class="error-budget-chart-head">
+                <span class="error-budget-chart-title">バーンレート (進捗率)</span>
+                <span class="error-budget-chart-sub">予算消費の進捗率 ・ 100% で SLO 違反 ・ 100% 超過は危険</span>
+              </div>
+              <div class="error-budget-chart-body burn-rate-gauge">
+                <canvas id="burn-rate-chart"></canvas>
+              </div>
+              <ul class="latency-legend">
+                <li><span class="dot dot-green"></span>50% 未満 (健全)</li>
+                <li><span class="dot dot-amber"></span>50〜100% (注意)</li>
+                <li><span class="dot dot-red"></span>100% 超過 (SLO 違反)</li>
+              </ul>
+            </div>
           </div>
-          <footer class="kpi-foot">
-            <span class="delta down">▼ 12pt</span>
-          </footer>
         </article>
 
         <article class="kpi kpi-full">
@@ -245,6 +250,15 @@
               <span class="latency-val warn">850<small>ms</small></span>
             </li>
           </ul>
+          <div class="latency-trend">
+            <canvas id="latency-trend-chart"></canvas>
+          </div>
+          <ul class="latency-legend">
+            <li><span class="dot dot-cyan"></span>p50</li>
+            <li><span class="dot dot-purple"></span>p90</li>
+            <li><span class="dot dot-amber"></span>p99</li>
+            <li><span class="dot dot-red"></span>SLO (p99 &lt; 1,000ms)</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -261,68 +275,101 @@
       <div class="kpi-grid">
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">ARR (年間経常収益)</span></header>
-          <div class="kpi-value">180<span class="kpi-unit">億円</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 8.4%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">180<span class="kpi-unit">億円</span></div>
+            <span class="delta up good">▲ 8.4%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="arr" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">MRR (月間経常収益)</span></header>
-          <div class="kpi-value">15<span class="kpi-unit">億円</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 2.1%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">15<span class="kpi-unit">億円 / 月</span></div>
+            <span class="delta up good">▲ 2.1%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="mrr" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">LTV (顧客生涯価値)</span></header>
-          <div class="kpi-value">78<span class="kpi-unit">万円</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 2.4万</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">78<span class="kpi-unit">万円</span></div>
+            <span class="delta up good">▲ 2.4万円</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="ltv" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">CAC (顧客獲得コスト)</span></header>
-          <div class="kpi-value">12<span class="kpi-unit">万円</span></div>
-          <footer class="kpi-foot"><span class="delta down good">▼ 4,000円</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">12<span class="kpi-unit">万円</span></div>
+            <span class="delta down good">▼ 4,000円</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="cac" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">GMV (流通取引総額)</span></header>
-          <div class="kpi-value">620<span class="kpi-unit">億円 / 月</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 11%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">620<span class="kpi-unit">億円 / 月</span></div>
+            <span class="delta up good">▲ 11%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="gmv" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">NPS (顧客推奨度)</span></header>
-          <div class="kpi-value">38</div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 4</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">38</div>
+            <span class="delta up good">▲ 4</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="nps" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">CSAT (顧客満足度)</span></header>
-          <div class="kpi-value">4.3<span class="kpi-unit">/ 5</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 0.2</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">4.3<span class="kpi-unit">/ 5</span></div>
+            <span class="delta up good">▲ 0.2</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="csat" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">顧客数</span></header>
-          <div class="kpi-value">1,842</div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 58</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">1,842<span class="kpi-unit">社</span></div>
+            <span class="delta up good">▲ 58社</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="customers" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">リテンション率</span></header>
-          <div class="kpi-value">93<span class="kpi-unit">%</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 1.2pt</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">93<span class="kpi-unit">%</span></div>
+            <span class="delta up good">▲ 1.2pt</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="retention" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">解約率</span></header>
-          <div class="kpi-value">1.4<span class="kpi-unit">% / 月</span></div>
-          <footer class="kpi-foot"><span class="delta down good">▼ 0.3pt</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">1.4<span class="kpi-unit">% / 月</span></div>
+            <span class="delta down good">▼ 0.3pt</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="churn" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">DAU / MAU</span></header>
-          <div class="kpi-value">28.5<span class="kpi-unit">K / 142K</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 6.4%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">28.5<span class="kpi-unit">千人 / 142千人</span></div>
+            <span class="delta up good">▲ 6.4%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="dauMau" height="36"></canvas></div>
         </article>
       </div>
     </section>
@@ -332,7 +379,7 @@
       <div class="section-head">
         <div>
           <h2 id="features-h" class="section-title">機能利用率 (Feature Adoption)</h2>
-          <p class="section-sub">主要機能の MAU に対する利用率(MAU 142K)</p>
+          <p class="section-sub">主要機能の MAU に対する利用率(MAU 142千人)</p>
         </div>
       </div>
       <article class="card">
@@ -343,7 +390,7 @@
               <span class="score-val">78<small>%</small></span>
             </div>
             <div class="bar"><span style="width: 78%"></span></div>
-            <span class="score-meta">MAU 110.8K / 142K ・ ▲ 4.2pt (前月比)</span>
+            <span class="score-meta">MAU 110.8千人 / 142千人 ・ ▲ 4.2pt (前月比)</span>
           </li>
           <li>
             <div class="score-row">
@@ -351,7 +398,7 @@
               <span class="score-val">54<small>%</small></span>
             </div>
             <div class="bar"><span style="width: 54%"></span></div>
-            <span class="score-meta">MAU 76.7K / 142K ・ ▲ 2.1pt (前月比)</span>
+            <span class="score-meta">MAU 76.7千人 / 142千人 ・ ▲ 2.1pt (前月比)</span>
           </li>
           <li>
             <div class="score-row">
@@ -359,7 +406,7 @@
               <span class="score-val warn">32<small>%</small></span>
             </div>
             <div class="bar"><span style="width: 32%"></span></div>
-            <span class="score-meta">MAU 45.4K / 142K ・ ▲ 8.5pt (前月比)</span>
+            <span class="score-meta">MAU 45.4千人 / 142千人 ・ ▲ 8.5pt (前月比)</span>
           </li>
           <li>
             <div class="score-row">
@@ -367,7 +414,7 @@
               <span class="score-val warn">18<small>%</small></span>
             </div>
             <div class="bar"><span style="width: 18%"></span></div>
-            <span class="score-meta">MAU 25.6K / 142K ・ ▲ 18pt (リリース後 3 ヶ月)</span>
+            <span class="score-meta">MAU 25.6千人 / 142千人 ・ ▲ 18pt (リリース後 3 ヶ月)</span>
           </li>
         </ul>
       </article>
@@ -385,44 +432,65 @@
       <div class="kpi-grid">
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">売上高</span></header>
-          <div class="kpi-value">2,996<span class="kpi-unit">億円 / 年</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 9.2%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">250<span class="kpi-unit">億円 / 月</span></div>
+            <span class="delta up good">▲ 9.2%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="revenue" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
-          <header class="kpi-head"><span class="kpi-label">営業利益</span></header>
-          <div class="kpi-value">488<span class="kpi-unit">億円 / 年</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 14%</span></footer>
+          <header class="kpi-head"><span class="kpi-label">経常利益</span></header>
+          <div class="kpi-row">
+            <div class="kpi-value">40<span class="kpi-unit">億円 / 月</span></div>
+            <span class="delta up good">▲ 14%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="profit" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">AWS コスト</span></header>
-          <div class="kpi-value">2.0<span class="kpi-unit">億円 / 月</span></div>
-          <footer class="kpi-foot"><span class="delta up">▲ 6%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">600<span class="kpi-unit">万円 / 月</span></div>
+            <span class="delta up">▲ 6%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="awsCost" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">AI コスト</span></header>
-          <div class="kpi-value">4,200<span class="kpi-unit">万円 / 月</span></div>
-          <footer class="kpi-foot"><span class="delta up">▲ 22%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">4,200<span class="kpi-unit">万円 / 月</span></div>
+            <span class="delta up">▲ 22%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="aiCost" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">ツール利用コスト</span></header>
-          <div class="kpi-value">1.2<span class="kpi-unit">億円 / 月</span></div>
-          <footer class="kpi-foot"><span class="delta down good">▼ 4%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">1.2<span class="kpi-unit">億円 / 月</span></div>
+            <span class="delta down good">▼ 4%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="toolCost" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">1 人あたりの売上総利益</span></header>
-          <div class="kpi-value">1,640<span class="kpi-unit">万円 / 年</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 12%</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">137<span class="kpi-unit">万円 / 月</span></div>
+            <span class="delta up good">▲ 12%</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="grossPerEmp" height="36"></canvas></div>
         </article>
 
         <article class="kpi">
           <header class="kpi-head"><span class="kpi-label">コード 1 行あたりの売上高</span></header>
-          <div class="kpi-value">520<span class="kpi-unit">円</span></div>
-          <footer class="kpi-foot"><span class="delta up good">▲ 38円</span></footer>
+          <div class="kpi-row">
+            <div class="kpi-value">520<span class="kpi-unit">円 / 月</span></div>
+            <span class="delta up good">▲ 38円</span>
+          </div>
+          <div class="kpi-spark"><canvas class="spark" data-spark="salesPerLine" height="36"></canvas></div>
         </article>
       </div>
     </section>
@@ -432,19 +500,44 @@
       <div class="section-head">
         <div>
           <h2 id="devex-h" class="section-title">開発者体験 (DevEx)</h2>
-          <p class="section-sub">フィードバックループ・認知負荷・フロー状態</p>
+          <p class="section-sub">パイプライン速度・社員エンゲージメント・認知負荷・フロー状態</p>
         </div>
         <a class="section-link" href="./articles/dev-ex.html">指標の解説 →</a>
       </div>
+
       <article class="card">
         <ul class="score-list">
           <li>
             <div class="score-row">
-              <span class="score-label">フィードバックループ (Feedback Loops)</span>
-              <span class="score-val">4.7</span>
+              <span class="score-label">ビルド時間</span>
+              <span class="score-val">3.3<small>分</small></span>
             </div>
-            <div class="bar"><span style="width: 94%"></span></div>
-            <span class="score-meta">CI 中央値 6m 12s ・ PR レビュー 1.8h ・ デプロイ 12m</span>
+            <div class="bar"><span style="width: 78%"></span></div>
+            <span class="score-meta">中央値 ・ ▼ 0.4分 (前月比) ・ 目標 &lt; 5分</span>
+          </li>
+          <li>
+            <div class="score-row">
+              <span class="score-label">テスト実行時間</span>
+              <span class="score-val">4.8<small>分</small></span>
+            </div>
+            <div class="bar"><span style="width: 70%"></span></div>
+            <span class="score-meta">中央値 ・ ▼ 0.6分 (前月比) ・ 目標 &lt; 7分</span>
+          </li>
+          <li>
+            <div class="score-row">
+              <span class="score-label">デプロイ時間</span>
+              <span class="score-val">12<small>分</small></span>
+            </div>
+            <div class="bar"><span style="width: 76%"></span></div>
+            <span class="score-meta">中央値 ・ ▼ 2分 (前月比) ・ 目標 &lt; 20分</span>
+          </li>
+          <li>
+            <div class="score-row">
+              <span class="score-label">eNPS (社員推奨度)</span>
+              <span class="score-val">+32</span>
+            </div>
+            <div class="bar"><span style="width: 66%"></span></div>
+            <span class="score-meta">▲ 5 (前四半期比) ・ -100 〜 +100 のスケール</span>
           </li>
           <li>
             <div class="score-row">
@@ -452,7 +545,7 @@
               <span class="score-val warn">3.6</span>
             </div>
             <div class="bar"><span style="width: 72%"></span></div>
-            <span class="score-meta">ドキュメント満足度 67% ・ オンボーディング 11d</span>
+            <span class="score-meta">ドキュメント満足度 67% ・ オンボーディング 11日</span>
           </li>
           <li>
             <div class="score-row">
@@ -460,7 +553,7 @@
               <span class="score-val">4.1</span>
             </div>
             <div class="bar"><span style="width: 82%"></span></div>
-            <span class="score-meta">Focus 時間 / 日 3.4h ・ 中断 5.1 回</span>
+            <span class="score-meta">Focus 時間 / 日 3.4時間 ・ 中断 5.1 回</span>
           </li>
         </ul>
       </article>
@@ -469,7 +562,7 @@
   </main>
 
   <footer class="footer">
-    <span>DevOps Insights · デザインサンプル（数値はダミー）</span>
+    <span>DevOps Insights · デザインサンプル(数値はダミー)</span>
     <span class="footer-links">
       <a href="./articles/dora-metrics.html">DORA</a>
       <a href="./articles/space.html">SPACE</a>
