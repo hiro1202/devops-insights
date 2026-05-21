@@ -20,9 +20,35 @@
       'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
     Chart.defaults.font.size = 11;
     Chart.defaults.borderColor = color.border;
+
+    // Always draws an "SLO" text label just above the right end of any dataset
+    // labeled "SLO". Charts that use this should reserve `layout.padding.top` so
+    // the label has room to render outside the data area.
+    Chart.register({
+      id: "sloLabel",
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        chart.data.datasets.forEach((ds, i) => {
+          if (ds.label !== "SLO") return;
+          const meta = chart.getDatasetMeta(i);
+          const points = meta && meta.data;
+          if (!points || points.length === 0) return;
+          const last = points[points.length - 1];
+          const isSmall = chart.height < 80;
+          const fontSize = isSmall ? 9 : 11;
+          ctx.save();
+          ctx.font = `700 ${fontSize}px ${Chart.defaults.font.family}`;
+          ctx.textAlign = "right";
+          ctx.textBaseline = "bottom";
+          ctx.fillStyle = ds.borderColor || "rgba(248,113,113,0.95)";
+          ctx.fillText("SLO", last.x - 1, last.y - 2);
+          ctx.restore();
+        });
+      },
+    });
   }
 
-  // ---------- Dummy data ----------
+  // ---------- Dummy data helpers ----------
   const days = Array.from({ length: 30 }, (_, i) => `D${i + 1}`);
   const seeded = (seed) => {
     let s = seed;
@@ -37,68 +63,467 @@
       Math.max(0, Math.round(base + Math.sin(i / 3) * jitter + (rnd() - 0.5) * jitter * 1.4))
     );
   };
+  // Trend from start → end with random jitter on top.
+  const trend = (seed, start, end, jitter, decimals) => {
+    const rnd = seeded(seed);
+    const d = decimals == null ? 2 : decimals;
+    return days.map((_, i) => {
+      const t = i / (days.length - 1);
+      const base = start + (end - start) * t;
+      const v = base + (rnd() - 0.5) * jitter;
+      return +v.toFixed(d);
+    });
+  };
 
   const deploys = series(11, 6, 3);
   const incidents = days.map((_, i) => (i % 9 === 4 || i % 13 === 7 ? 1 : 0));
 
-  // ---------- Sparklines ----------
+  // ---------- Sparkline data ----------
   const sparkData = {
+    // Throughput
     deploy: series(2, 6, 3),
-    lead: series(3, 4, 1.2),
-    cfr: series(4, 5, 1.8),
-    mttr: series(5, 4, 1.5),
-    t1: series(6, 9, 2),
-    t2: series(7, 7, 2),
-    t3: series(8, 4, 1.8),
-    t4: series(9, 5, 1.6),
+    lead: trend(3, 17, 14, 1.5, 1),
+    mttr: trend(5, 1.4, 1.2, 0.25, 2),
+    pr: trend(6, 3.4, 2.8, 0.4, 2),
+    // Stability
+    cfr: trend(4, 4.9, 4.1, 0.6, 2),
+    rework: trend(7, 4.7, 3.5, 0.7, 2),
+    // Reliability (SLO lines below)
+    availability: trend(11, 99.91, 99.96, 0.05, 3),
+    errRate: trend(12, 0.11, 0.08, 0.04, 3),
+    incidentsCum: (function () {
+      const arr = [];
+      let total = 0;
+      for (let i = 0; i < 30; i++) {
+        if (i === 5 || i === 14 || i === 24) total++;
+        arr.push(total);
+      }
+      return arr;
+    })(),
+    // Outcomes
+    arr: trend(15, 165, 180, 3, 1),
+    mrr: trend(16, 13.6, 15, 0.4, 2),
+    ltv: trend(17, 72, 78, 1.4, 1),
+    cac: trend(18, 13.4, 12, 0.4, 1),
+    gmv: trend(19, 545, 620, 18, 0),
+    nps: trend(20, 32, 38, 2, 1),
+    csat: trend(21, 4.05, 4.3, 0.1, 2),
+    customers: trend(22, 1760, 1842, 22, 0),
+    retention: trend(23, 91.5, 93, 0.6, 1),
+    churn: trend(24, 1.8, 1.4, 0.15, 2),
+    dauMau: trend(25, 24.5, 28.5, 1, 1),
+    // Impact
+    revenue: trend(26, 225, 250, 6, 0),
+    profit: trend(27, 34, 40, 1.5, 1),
+    awsCost: trend(28, 540, 600, 25, 0),
+    aiCost: trend(29, 3400, 4200, 180, 0),
+    toolCost: trend(30, 1.26, 1.2, 0.04, 2),
+    grossPerEmp: trend(31, 122, 137, 4, 0),
+    salesPerLine: trend(32, 478, 520, 12, 0),
   };
+
   const sparkColors = {
     deploy: color.cyan,
     lead: color.green,
     cfr: color.green,
     mttr: color.green,
-    t1: color.cyan,
-    t2: color.purple,
-    t3: color.amber,
-    t4: color.amber,
+    pr: color.green,
+    rework: color.green,
+    availability: color.green,
+    errRate: color.green,
+    incidentsCum: color.amber,
+    arr: color.cyan,
+    mrr: color.cyan,
+    ltv: color.cyan,
+    cac: color.green,
+    gmv: color.purple,
+    nps: color.cyan,
+    csat: color.cyan,
+    customers: color.cyan,
+    retention: color.green,
+    churn: color.green,
+    dauMau: color.cyan,
+    revenue: color.cyan,
+    profit: color.green,
+    awsCost: color.amber,
+    aiCost: color.red,
+    toolCost: color.green,
+    grossPerEmp: color.cyan,
+    salesPerLine: color.cyan,
   };
 
-  document.querySelectorAll("canvas.spark").forEach((c) => {
+  // SLO config — flat horizontal line drawn inside the spark.
+  // yMin/yMax tuned so the SLO line sits low enough that the "SLO" label
+  // above it lands in the chart's top padding rather than on the data line.
+  const sparkSlo = {
+    availability: { value: 99.9, yMin: 99.5, yMax: 100 },
+    errRate: { value: 0.1, yMin: 0, yMax: 0.2 },
+    incidentsCum: { value: 5, yMin: 0, yMax: 10 },
+  };
+
+  document.querySelectorAll("canvas[data-spark]").forEach((c) => {
     const key = c.dataset.spark;
     const stroke = sparkColors[key] || color.cyan;
     const data = sparkData[key] || series(99, 5, 2);
-    const grad = c.getContext("2d").createLinearGradient(0, 0, 0, 36);
+    const slo = sparkSlo[key];
+    const h = c.height || 36;
+    const grad = c.getContext("2d").createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, hexToRgba(stroke, 0.35));
     grad.addColorStop(1, hexToRgba(stroke, 0));
 
+    const datasets = [
+      {
+        data,
+        borderColor: stroke,
+        backgroundColor: grad,
+        borderWidth: 1.8,
+        tension: 0.38,
+        fill: true,
+        pointRadius: 0,
+      },
+    ];
+    if (slo) {
+      datasets.push({
+        label: "SLO",
+        data: data.map(() => slo.value),
+        borderColor: hexToRgba(color.red, 0.8),
+        borderWidth: 1,
+        borderDash: [4, 3],
+        pointRadius: 0,
+        fill: false,
+        tension: 0,
+      });
+    }
+
     new Chart(c, {
       type: "line",
+      data: { labels: data.map((_, i) => i), datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: slo ? { padding: { top: 12 } } : { padding: 0 },
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        scales: {
+          x: { display: false },
+          y: slo
+            ? { display: false, min: slo.yMin, max: slo.yMax }
+            : { display: false },
+        },
+        elements: { line: { capBezierPoints: true } },
+      },
+    });
+  });
+
+  // ---------- Latency trend (multi-line with SLO) ----------
+  const latencyTrend = document.getElementById("latency-trend-chart");
+  if (latencyTrend) {
+    const p50 = trend(60, 112, 122, 6, 0);
+    const p90 = trend(61, 350, 388, 22, 0);
+    const p99 = trend(62, 790, 855, 50, 0);
+    const sloLine = days.map(() => 1000);
+
+    new Chart(latencyTrend, {
+      type: "line",
       data: {
-        labels: data.map((_, i) => i),
+        labels: days,
         datasets: [
           {
-            data,
-            borderColor: stroke,
-            backgroundColor: grad,
+            label: "p50",
+            data: p50,
+            borderColor: color.cyan,
+            backgroundColor: hexToRgba(color.cyan, 0.08),
             borderWidth: 1.8,
-            tension: 0.38,
-            fill: true,
+            tension: 0.35,
+            fill: false,
             pointRadius: 0,
+            pointHoverRadius: 4,
+          },
+          {
+            label: "p90",
+            data: p90,
+            borderColor: color.purple,
+            backgroundColor: hexToRgba(color.purple, 0.08),
+            borderWidth: 1.8,
+            tension: 0.35,
+            fill: false,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          },
+          {
+            label: "p99",
+            data: p99,
+            borderColor: color.amber,
+            backgroundColor: hexToRgba(color.amber, 0.08),
+            borderWidth: 2,
+            tension: 0.35,
+            fill: false,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          },
+          {
+            label: "SLO",
+            data: sloLine,
+            borderColor: hexToRgba(color.red, 0.8),
+            borderWidth: 1.2,
+            borderDash: [5, 4],
+            pointRadius: 0,
+            fill: false,
+            tension: 0,
           },
         ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { enabled: false } },
-        scales: {
-          x: { display: false },
-          y: { display: false },
+        layout: { padding: { top: 16 } },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            borderColor: color.border,
+            borderWidth: 1,
+            titleColor: color.text,
+            bodyColor: color.textDim,
+            padding: 10,
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}ms`,
+            },
+          },
         },
-        elements: { line: { capBezierPoints: true } },
+        scales: {
+          x: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: { color: color.textDim, maxRotation: 0, autoSkipPadding: 16 },
+            border: { display: false },
+          },
+          y: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: {
+              color: color.textDim,
+              padding: 8,
+              callback: (v) => `${v}ms`,
+            },
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: 1100,
+          },
+        },
       },
     });
-  });
+  }
+
+  // ---------- Error budget: burn-down + burn-rate ----------
+  // Burn-down: staircase from 100% remaining, dropping at each incident day.
+  // Ends around 26% remaining — barely meeting SLO.
+  const burnDownData = (function () {
+    const out = [];
+    let v = 100;
+    for (let i = 0; i < 30; i++) {
+      if (i > 0) v -= 0.5;
+      if (i === 5) v -= 20;
+      if (i === 14) v -= 22;
+      if (i === 24) v -= 18;
+      out.push(+v.toFixed(2));
+    }
+    return out;
+  })();
+
+  const burnDownCanvas = document.getElementById("burn-down-chart");
+  if (burnDownCanvas) {
+    new Chart(burnDownCanvas, {
+      type: "line",
+      data: {
+        labels: days,
+        datasets: [
+          {
+            label: "残量",
+            data: burnDownData,
+            borderColor: color.text,
+            backgroundColor: "rgba(226, 232, 240, 0.06)",
+            borderWidth: 2,
+            stepped: "after",
+            fill: "origin",
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 8 } },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            borderColor: color.border,
+            borderWidth: 1,
+            titleColor: color.text,
+            bodyColor: color.textDim,
+            padding: 10,
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: { color: color.textDim, maxRotation: 0, autoSkipPadding: 16 },
+            border: { display: false },
+          },
+          y: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: {
+              color: color.textDim,
+              padding: 8,
+              callback: (v) => `${v}%`,
+            },
+            border: { display: false },
+            min: 0,
+            max: 100,
+          },
+        },
+      },
+    });
+  }
+
+  // Burn-rate gauge: car-speedometer style. 0–200% consumption progress.
+  // Higher value = more budget consumed = worse. 100% = SLO violated.
+  const burnRateCanvas = document.getElementById("burn-rate-chart");
+  if (burnRateCanvas) {
+    const currentValue = 35;
+    const cautionAt = 50;
+    const violationAt = 100;
+    const gaugeMax = 200;
+    const rateColor =
+      currentValue >= violationAt
+        ? color.red
+        : currentValue >= cautionAt
+        ? color.amber
+        : color.green;
+
+    new Chart(burnRateCanvas, {
+      type: "doughnut",
+      data: {
+        datasets: [
+          {
+            data: [
+              cautionAt,
+              violationAt - cautionAt,
+              gaugeMax - violationAt,
+            ],
+            backgroundColor: [
+              hexToRgba(color.green, 0.6),
+              hexToRgba(color.amber, 0.6),
+              hexToRgba(color.red, 0.55),
+            ],
+            borderWidth: 0,
+            circumference: 180,
+            rotation: 270,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "60%",
+        layout: { padding: { top: 14, bottom: 64, left: 28, right: 28 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false },
+        },
+      },
+      plugins: [
+        // Car-speedometer style tapered needle with a short tail behind pivot.
+        {
+          id: "gaugeNeedle",
+          afterDatasetsDraw(chart) {
+            const meta = chart.getDatasetMeta(0);
+            const arc = meta && meta.data && meta.data[0];
+            if (!arc) return;
+            const { ctx } = chart;
+            const cx = arc.x;
+            const cy = arc.y;
+            const outerR = arc.outerRadius;
+            const rate = Math.min(Math.max(currentValue, 0), gaugeMax);
+            const angle = Math.PI - (rate / gaugeMax) * Math.PI;
+
+            const tipR = outerR - 6;
+            const tailR = 14;
+            const baseHalfW = 5;
+            const perp = angle + Math.PI / 2;
+
+            const tipX = cx + Math.cos(angle) * tipR;
+            const tipY = cy - Math.sin(angle) * tipR;
+            const b1X = cx + Math.cos(perp) * baseHalfW;
+            const b1Y = cy - Math.sin(perp) * baseHalfW;
+            const b2X = cx - Math.cos(perp) * baseHalfW;
+            const b2Y = cy + Math.sin(perp) * baseHalfW;
+            const tailX = cx - Math.cos(angle) * tailR;
+            const tailY = cy + Math.sin(angle) * tailR;
+
+            ctx.save();
+            // Tapered kite-shaped needle (white)
+            ctx.fillStyle = color.text;
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(b1X, b1Y);
+            ctx.lineTo(tailX, tailY);
+            ctx.lineTo(b2X, b2Y);
+            ctx.closePath();
+            ctx.fill();
+
+            // Pivot hub
+            ctx.fillStyle = color.text;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          },
+        },
+        // Scale labels (0% / gaugeMax at endpoints) + big current % below the gauge.
+        {
+          id: "gaugeText",
+          afterDraw(chart) {
+            const meta = chart.getDatasetMeta(0);
+            const arc = meta && meta.data && meta.data[0];
+            if (!arc) return;
+            const { ctx } = chart;
+            const cx = arc.x;
+            const cy = arc.y;
+            const outerR = arc.outerRadius;
+
+            ctx.save();
+
+            // 0% / gaugeMax just outside the arc on the flat side.
+            ctx.fillStyle = color.textDim;
+            ctx.font = `500 11px ${Chart.defaults.font.family}`;
+            ctx.textBaseline = "middle";
+            ctx.textAlign = "right";
+            ctx.fillText("0%", cx - outerR - 4, cy);
+            ctx.textAlign = "left";
+            ctx.fillText(`${gaugeMax}%`, cx + outerR + 4, cy);
+
+            // Big current % below the pivot — never overlaps the needle.
+            ctx.textAlign = "center";
+            ctx.textBaseline = "alphabetic";
+            ctx.fillStyle = rateColor;
+            ctx.font = `700 36px ${Chart.defaults.font.family}`;
+            ctx.fillText(`${currentValue}%`, cx, cy + 44);
+
+            ctx.restore();
+          },
+        },
+      ],
+    });
+  }
 
   // ---------- Deployment + Incidents chart ----------
   const deployCanvas = document.getElementById("deploys-chart");
