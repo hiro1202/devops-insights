@@ -528,11 +528,28 @@
   // ---------- Feature adoption multi-line ----------
   const featureCanvas = document.getElementById("feature-adoption-chart");
   if (featureCanvas) {
+    // 成熟プロダクトの典型パターン: 主力安定 / プラトー / 新規ホッケースティック / 旧機能衰退
+    const hockeyStick = (function () {
+      const rnd = seeded(52);
+      const out = [];
+      for (let i = 0; i < 30; i++) {
+        let v;
+        if (i < 14) {
+          v = 8 + (rnd() - 0.5) * 1.6; // 立ち上がり前の平坦域
+        } else {
+          const t = (i - 14) / 15;
+          v = 8 + (32 - 8) * Math.pow(t, 0.85) + (rnd() - 0.5) * 1.6;
+        }
+        out.push(+v.toFixed(1));
+      }
+      return out;
+    })();
+
     const featureSeries = [
-      { label: "機能 A", data: trend(50, 74, 78, 2, 1), color: color.cyan },
-      { label: "機能 B", data: trend(51, 52, 54, 1.6, 1), color: color.purple },
-      { label: "機能 C", data: trend(52, 24, 32, 2, 1), color: color.green },
-      { label: "機能 D", data: trend(53, 8, 18, 1.6, 1), color: color.amber },
+      { label: "機能 A (主力)", data: trend(50, 76, 78, 1.2, 1), color: color.cyan },
+      { label: "機能 B (プラトー)", data: trend(51, 55, 54, 1.4, 1), color: color.purple },
+      { label: "機能 C (急成長)", data: hockeyStick, color: color.green },
+      { label: "機能 D (衰退)", data: trend(53, 30, 18, 1.6, 1), color: color.amber },
     ];
 
     new Chart(featureCanvas, {
