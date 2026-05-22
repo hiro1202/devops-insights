@@ -525,6 +525,74 @@
     });
   }
 
+  // ---------- Feature adoption multi-line ----------
+  const featureCanvas = document.getElementById("feature-adoption-chart");
+  if (featureCanvas) {
+    const featureSeries = [
+      { label: "機能 A", data: trend(50, 74, 78, 2, 1), color: color.cyan },
+      { label: "機能 B", data: trend(51, 52, 54, 1.6, 1), color: color.purple },
+      { label: "機能 C", data: trend(52, 24, 32, 2, 1), color: color.green },
+      { label: "機能 D", data: trend(53, 8, 18, 1.6, 1), color: color.amber },
+    ];
+
+    new Chart(featureCanvas, {
+      type: "line",
+      data: {
+        labels: days,
+        datasets: featureSeries.map((s) => ({
+          label: s.label,
+          data: s.data,
+          borderColor: s.color,
+          backgroundColor: hexToRgba(s.color, 0.05),
+          borderWidth: 2,
+          tension: 0.32,
+          fill: false,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          pointHoverBackgroundColor: s.color,
+        })),
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 8 } },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            borderColor: color.border,
+            borderWidth: 1,
+            titleColor: color.text,
+            bodyColor: color.textDim,
+            padding: 10,
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: { color: color.textDim, maxRotation: 0, autoSkipPadding: 16 },
+            border: { display: false },
+          },
+          y: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: {
+              color: color.textDim,
+              padding: 8,
+              callback: (v) => `${v}%`,
+            },
+            border: { display: false },
+            min: 0,
+            max: 100,
+          },
+        },
+      },
+    });
+  }
+
   // ---------- Deployment + Incidents chart ----------
   const deployCanvas = document.getElementById("deploys-chart");
   if (deployCanvas) {
