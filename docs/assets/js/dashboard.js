@@ -525,6 +525,91 @@
     });
   }
 
+  // ---------- Feature adoption multi-line ----------
+  const featureCanvas = document.getElementById("feature-adoption-chart");
+  if (featureCanvas) {
+    // 成熟プロダクトの典型パターン: 主力安定 / プラトー / 新規ホッケースティック / 旧機能衰退
+    const hockeyStick = (function () {
+      const rnd = seeded(52);
+      const out = [];
+      for (let i = 0; i < 30; i++) {
+        let v;
+        if (i < 14) {
+          v = 8 + (rnd() - 0.5) * 1.6; // 立ち上がり前の平坦域
+        } else {
+          const t = (i - 14) / 15;
+          v = 8 + (32 - 8) * Math.pow(t, 0.85) + (rnd() - 0.5) * 1.6;
+        }
+        out.push(+v.toFixed(1));
+      }
+      return out;
+    })();
+
+    const featureSeries = [
+      { label: "機能 A (主力)", data: trend(50, 76, 78, 1.2, 1), color: color.cyan },
+      { label: "機能 B (プラトー)", data: trend(51, 55, 54, 1.4, 1), color: color.purple },
+      { label: "機能 C (急成長)", data: hockeyStick, color: color.green },
+      { label: "機能 D (衰退)", data: trend(53, 30, 18, 1.6, 1), color: color.amber },
+    ];
+
+    new Chart(featureCanvas, {
+      type: "line",
+      data: {
+        labels: days,
+        datasets: featureSeries.map((s) => ({
+          label: s.label,
+          data: s.data,
+          borderColor: s.color,
+          backgroundColor: hexToRgba(s.color, 0.05),
+          borderWidth: 2,
+          tension: 0.32,
+          fill: false,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          pointHoverBackgroundColor: s.color,
+        })),
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 8 } },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            borderColor: color.border,
+            borderWidth: 1,
+            titleColor: color.text,
+            bodyColor: color.textDim,
+            padding: 10,
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: { color: color.textDim, maxRotation: 0, autoSkipPadding: 16 },
+            border: { display: false },
+          },
+          y: {
+            grid: { color: color.grid, drawTicks: false },
+            ticks: {
+              color: color.textDim,
+              padding: 8,
+              callback: (v) => `${v}%`,
+            },
+            border: { display: false },
+            min: 0,
+            max: 100,
+          },
+        },
+      },
+    });
+  }
+
   // ---------- Deployment + Incidents chart ----------
   const deployCanvas = document.getElementById("deploys-chart");
   if (deployCanvas) {
