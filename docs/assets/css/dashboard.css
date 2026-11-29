@@ -951,3 +951,67 @@ table.data tbody tr:hover {
 .src-prod {
   color: var(--cyan);
 }
+
+/* ---------- Collapsible chart guide ---------- */
+.chart-guide {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev-2);
+}
+.chart-guide summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.chart-guide summary::-webkit-details-marker {
+  display: none;
+}
+.chart-guide summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 6px;
+  transition: transform 0.15s ease;
+}
+.chart-guide[open] summary::before {
+  transform: rotate(90deg);
+}
+.chart-guide summary:hover {
+  color: var(--cyan);
+}
+.chart-guide-body {
+  padding: 0 14px 12px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+.chart-guide-body p {
+  margin: 0 0 8px;
+}
+.chart-guide-body strong {
+  color: var(--text);
+}
+.chart-guide-body ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chart-guide-body li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.chart-guide-body li .dot {
+  flex: none;
+  transform: translateY(-1px);
+}
+.chart-guide-note {
+  font-size: 11px;
+  color: var(--text-mute);
+}

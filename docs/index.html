@@ -325,6 +325,21 @@
                   <li><span class="dot dot-purple"></span>意図した挙動だと言った</li>
                   <li><span class="dot dot-amber"></span>問題ではないと判断した</li>
                 </ul>
+                <details class="chart-guide">
+                  <summary>このグラフの見方</summary>
+                  <div class="chart-guide-body">
+                    <p>1 本の棒が 1 週間分。その週に AI レビュアーが出した指摘全部を 100% として、PR の担当者がどう反応したかの内訳を積み上げている。</p>
+                    <ul>
+                      <li><span class="dot dot-green"></span><strong>修正した</strong> — 指摘を受けてコードを直した</li>
+                      <li><span class="dot dot-red"></span><strong>誤りだと言った</strong> — 指摘そのものが間違いだった</li>
+                      <li><span class="dot dot-purple"></span><strong>意図した挙動だと言った</strong> — 指摘された挙動はわざとだった</li>
+                      <li><span class="dot dot-amber"></span><strong>問題ではないと判断した</strong> — 直すほどではない</li>
+                    </ul>
+                    <p><strong>何のために見るか</strong> — ノイズを測るため。非バグを大量に指摘すれば再現率は簡単に上がるので、そうなっていないかをこの内訳で確かめる。再現率の歯止めになる指標。</p>
+                    <p><strong>注意</strong> — 緑が多いほど良いとは限らない。人なら細かい指摘は数秒で流せるが、エージェントは直してしまうので、作者がエージェントだと緑が水増しされる。赤・紫・黄が増えたらノイズの兆候。</p>
+                    <p class="chart-guide-note">緑・赤・紫・黄の分類と目的は原典の記述。色ごとの読み方は補足。</p>
+                  </div>
+                </details>
               </div>
               <div class="noise-stat">
                 <span class="error-budget-chart-title">クリーン PR での有害な誤検知 <span class="src-tag src-eval">評価用データ</span></span>
