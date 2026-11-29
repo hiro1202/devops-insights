@@ -88,6 +88,17 @@
     // Stability
     cfr: trend(4, 4.9, 4.1, 0.6, 2),
     rework: trend(7, 4.7, 3.5, 0.7, 2),
+    // Code Review
+    approvalsMedian: trend(60, 1.2, 1.0, 0.15, 2),
+    approvalsP95: trend(61, 2.4, 2.0, 0.25, 2),
+    humanComments: trend(62, 2.4, 1.8, 0.4, 2),
+    humanWait: trend(63, 1.9, 1.4, 0.35, 2),
+    revertRate: trend(64, 2.6, 1.9, 0.4, 2),
+    recall: trend(65, 67, 71, 1.5, 1),
+    passFirst: trend(66, 73, 78, 2, 1),
+    roundsMean: trend(67, 1.5, 1.32, 0.08, 2),
+    rounds5: trend(68, 2.6, 1.5, 0.5, 2),
+    falseAlarms: trend(69, 5, 2, 1.2, 1),
     // Reliability (SLO lines below)
     availability: trend(11, 99.91, 99.96, 0.05, 3),
     errRate: trend(12, 0.11, 0.08, 0.04, 3),
@@ -129,6 +140,16 @@
     mttr: color.green,
     pr: color.green,
     rework: color.green,
+    approvalsMedian: color.green,
+    approvalsP95: color.green,
+    humanComments: color.green,
+    humanWait: color.green,
+    revertRate: color.green,
+    recall: color.cyan,
+    passFirst: color.cyan,
+    roundsMean: color.green,
+    rounds5: color.green,
+    falseAlarms: color.green,
     availability: color.green,
     errRate: color.green,
     incidentsCum: color.amber,
@@ -604,6 +625,71 @@
             border: { display: false },
             min: 0,
             max: 100,
+          },
+        },
+      },
+    });
+  }
+
+  // ---------- Code Review: AI 指摘への反応 (週次 100% 積み上げ) ----------
+  const responseCanvas = document.getElementById("review-response-chart");
+  if (responseCanvas) {
+    const weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];
+    const fixed = [58, 60, 61, 63, 64, 66, 67, 69];
+    const wrong = [14, 13, 13, 12, 11, 10, 10, 9];
+    const intentional = [11, 11, 10, 10, 10, 9, 9, 9];
+    const notMatter = weeks.map((_, i) => 100 - fixed[i] - wrong[i] - intentional[i]);
+    const responseSeries = [
+      { label: "修正した", data: fixed, color: color.green },
+      { label: "誤りだと言った", data: wrong, color: color.red },
+      { label: "意図した挙動だと言った", data: intentional, color: color.purple },
+      { label: "問題ではないと判断した", data: notMatter, color: color.amber },
+    ];
+
+    new Chart(responseCanvas, {
+      type: "bar",
+      data: {
+        labels: weeks,
+        datasets: responseSeries.map((s) => ({
+          label: s.label,
+          data: s.data,
+          backgroundColor: hexToRgba(s.color, 0.8),
+          borderWidth: 0,
+          barPercentage: 0.7,
+        })),
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            borderColor: color.border,
+            borderWidth: 1,
+            titleColor: color.text,
+            bodyColor: color.textDim,
+            padding: 10,
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            stacked: true,
+            grid: { display: false },
+            ticks: { color: color.textDim },
+            border: { display: false },
+          },
+          y: {
+            stacked: true,
+            min: 0,
+            max: 100,
+            grid: { color: color.grid, drawTicks: false },
+            ticks: { color: color.textDim, padding: 8, stepSize: 25, callback: (v) => `${v}%` },
+            border: { display: false },
           },
         },
       },

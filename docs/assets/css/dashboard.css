@@ -743,6 +743,61 @@ a:hover {
   gap: 6px;
 }
 
+/* ---------- KPI groups (Code Review) ---------- */
+.kpi-group + .kpi-group {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+.kpi-group-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+.kpi-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.kpi-group-sub {
+  font-size: 11px;
+  color: var(--text-mute);
+  font-family: var(--mono);
+}
+.kpi-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.noise-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+.noise-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+  border-left: 1px dashed var(--border);
+}
+@media (max-width: 900px) {
+  .noise-grid {
+    grid-template-columns: 1fr;
+  }
+  .noise-stat {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: 0;
+    border-top: 1px dashed var(--border);
+  }
+}
+@media (max-width: 640px) {
+  .kpi-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 /* ---------- Table ---------- */
 .table-wrap {
