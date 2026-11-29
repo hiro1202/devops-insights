@@ -924,3 +924,30 @@ table.data tbody tr:hover {
     padding: 20px 16px 28px;
   }
 }
+
+/* ---------- Data source tags (Code Review) ---------- */
+.kpi-group-note {
+  margin: -4px 0 12px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+.src-tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.src-eval {
+  color: var(--purple);
+}
+.src-prod {
+  color: var(--cyan);
+}
