@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 時代のコードレビュー — DevOps Insights</title>
+    <meta
+      name="description"
+      content="Claude Code チームのコードレビュー。revert・インシデントを増やさずに人間のレビュー時間を最小化するための 7 層の仕組みと計測指標。"
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../assets/css/article.css" />
+  </head>
+  <body>
+    <header class="topbar topbar-article">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">DevOps Insights</span>
+          <span class="brand-sub">Engineering Performance Dashboard</span>
+        </div>
+      </a>
+      <nav class="article-nav" aria-label="記事">
+        <a href="./dora-metrics.html">DORA</a>
+        <a href="./dx-core-4.html">DX Core 4</a>
+        <a href="./space.html">SPACE</a>
+        <a href="./dev-ex.html">DevEx</a>
+        <a class="active" href="./ai-code-review.html">Code Review</a>
+      </nav>
+    </header>
+
+    <main class="article">
+      <a class="article-back" href="../index.html">← ダッシュボードに戻る</a>
+
+      <header class="article-head">
+        <span class="article-eyebrow">Code Review</span>
+        <h1>AI 時代のコードレビュー</h1>
+        <p class="article-lede">
+          Claude Code チームは、AI がコードの約 90% を書く環境で、<strong>revert やインシデントを増やさない範囲で人間のレビュー時間を最小にする</strong> ことを最適化の対象にした。
+        </p>
+      </header>
+
+      <article class="prose">
+        <h2>背景</h2>
+        <ul>
+          <li>6 月〜9 月で、Claude Code のコードベースにマージされた PR 数は <strong>2 倍以上</strong> に増え、revert が必要になった割合は <strong>40% 以上減少</strong> した</li>
+          <li>Anthropic のモノレポ（Claude Code とは別リポジトリ）では、1 日あたりの変更数が約 2,500（5 月）から 30,000 超（9 月）に増えた</li>
+          <li>レビューは廃止していない。読む作業の大半を機械に移し、人間の時間と注意を最適化し、ミスを素早く戻せるようにすることに投資した</li>
+        </ul>
+        <p>「人間がコードを読んだか?」は不正確な代理指標で、本当に問うべきは「この変更で何が起こりうるか、それを捕まえるのに適切なチェック（自動 or 人間）はどれか」だとしている。</p>
+
+        <h2>希少資源は人間の時間</h2>
+        <p>人間の時間には、<strong>レビューに使う時間</strong> と <strong>悪いコードが壊したものを直す時間</strong> の両方が含まれる。前者を減らしても後者に出てくるなら意味がない。</p>
+        <blockquote>
+          <p>目標: Claude Code のリポジトリの大半の PR を、人間 1 人以下（作者本人でもよい）でマージし、かつ revert やインシデントを増やさない。</p>
+        </blockquote>
+
+        <h2>計測している指標</h2>
+        <p>記事に明記されている指標と、その位置づけ。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>位置づけ</th><th>指標</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>人間の時間</strong><br><em>最適化する対象</em></td>
+                <td>・PR あたりの人間の承認数（中央値・p95）<br>・人間のコメント数<br>・PR が人を待っている時間</td>
+              </tr>
+              <tr>
+                <td><strong>ガードレール</strong></td>
+                <td>・revert 率<br>・インシデント率</td>
+              </tr>
+              <tr>
+                <td><strong>AI レビュアー</strong><br><em>優先 1: 本物のバグを捕まえる</em></td>
+                <td>・インシデント eval セットに対する再現率（recall）</td>
+              </tr>
+              <tr>
+                <td><strong>AI レビュアー</strong><br><em>優先 2: 往復を減らす</em></td>
+                <td>・通過までのレビュー回数（rounds-to-pass）。recall と並べて追跡</td>
+              </tr>
+              <tr>
+                <td><strong>AI レビュアー</strong><br><em>ノイズのチェック</em></td>
+                <td>・指摘への反応の分類（修正した / 誤りだと言った / 意図した挙動だと言った / 問題ではないと判断した）<br>・既知のクリーンな PR での有害な誤検知の回数</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <blockquote>
+          <p>「revert 率とインシデント率がガードレール。これが上がるなら、人間の時間を節約したのではなく、移動させただけだ」</p>
+        </blockquote>
+        <blockquote>
+          <p>明文化された優先順位: 「第一に本物のバグを捕まえること、第二にレビューの往復を減らすこと」</p>
+        </blockquote>
+        <p>ノイズのチェックが必要なのは、非バグを大量に指摘してよいなら、バグを多く捕まえるのは簡単だから。また作者がエージェントだと、Nit 1 つが追加のコミットとレビュー 1 往復になるため、ノイズのコストが大きい。</p>
+        <p>※ 記事には revert 率・インシデント率の分母や定義、絶対値は書かれていない。ダッシュボードの数値はダミー。</p>
+
+        <h2>7 層のレビュー</h2>
+        <p>各層には穴があり、すり抜けた問題は後の層で捕まる。すべてをすり抜けたものは高速なロールバックで対処する。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>層</th><th>内容</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>PR 前の検証</strong></td><td>Claude にテスト・ビルド・スクリーンショットなど実行できるものを与え、出力を示させる。新しいコンテキストのサブエージェントが diff をレビュー</td></tr>
+              <tr><td>2</td><td><strong>全 PR への AI レビュー</strong></td><td>複数エージェントが並列でバグを探し、別グループの投票で合意したものだけ投稿。Important / Nit / Pre-existing のタグ。すべての指摘に応答が必要</td></tr>
+              <tr><td>3</td><td><strong>ブロックできるセキュリティレビュー</strong></td><td>バグ・セキュリティの指摘が未解決ならマージ不可。直すか、理由を書いて閉じる</td></tr>
+              <tr><td>4</td><td><strong>ブロックする自動チェック</strong></td><td>lint・型・全プラットフォームのテスト・ビルド。PR テンプレートに「どうテストしたか」「どう戻すか」</td></tr>
+              <tr><td>5</td><td><strong>リスクに応じた人間の承認</strong></td><td>作者ではなく変更内容から分類器が階層を決める（下表）</td></tr>
+              <tr><td>6</td><td><strong>マージキュー・フラグ・段階リリース</strong></td><td>main に適用した状態でチェックを再実行。社内先行、<code>latest</code> → <code>stable</code></td></tr>
+              <tr><td>7</td><td><strong>素早い検知とロールバック</strong></td><td>フラグはデプロイなしで OFF。週次オンコール。revert とインシデントのダッシュボード</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>リスク階層と必要な承認数</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>リスク</th><th>例</th><th>人間の承認</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Low</strong></td><td>ドキュメント、文言、社内向け機能、フラグの裏の追加的変更</td><td>自動レビューとセキュリティチェックが green なら不要</td></tr>
+              <tr><td><strong>Medium</strong></td><td>通常のプロダクト変更、キャッシュ・自動アップデータ・システムプロンプトなどのセンシティブ領域</td><td>1 人</td></tr>
+              <tr><td><strong>High</strong></td><td>最もリスクの高いコード、常に 2 人必要な少数のパス</td><td>2 人</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>軽いパスを使えるのは信頼された作者だけ。エージェントの承認は人の承認としてカウントしない</li>
+          <li>エージェントが書いた PR では、指示した人が必須レビュアーの 1 人になる</li>
+          <li>承認は特定のコミットに対してのみ有効</li>
+          <li>revert やインシデントの数値が動いたときに承認を厳しくするサーキットブレーカーは、まだない</li>
+        </ul>
+
+        <h2>AI レビュアーを改善する</h2>
+        <h3>インシデントを eval にする</h3>
+        <p>過去にインシデントを起こした PR（fix-forward や revert を含む）を集め、そのコードを知るエンジニアがバグを確認した。レビュアーは毎日このセットで実行され、レビュアーの変更はスコアが上がった場合だけ採用する。</p>
+
+        <h3>レビューを収束させる</h3>
+        <p>ある PR は一晩で 50 回以上のレビューと修正を繰り返した。繰り返し指摘された箇所の約 59% は、最初のパスから存在していたコードだった。対策として、3 往復の上限、数回以降は diff のみ再レビュー、バグのクラス単位での指摘、投稿済み指摘の繰り返し禁止を導入した。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>社内 PR</th><th>前</th><th>後</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 回のレビュー・修正で通過</td><td>65%</td><td>78%</td></tr>
+              <tr><td>5 往復以上必要</td><td>8.9%</td><td>1.5%</td></tr>
+              <tr><td>通過までの平均レビュー回数</td><td>2.08</td><td>1.32</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>人間が担い続けること</h2>
+        <ul>
+          <li><strong>作るかどうかを決める</strong> — 方向性、センス、スコープ</li>
+          <li><strong>リスクの高いコードのレビュー</strong> — 課金、自動アップデータ、CI ワークフローなど</li>
+          <li><strong>アーキテクチャのレビュー</strong> — 他の人が真似するパターンを決めるもの</li>
+          <li><strong>根拠を読む</strong> — テスト出力、実行結果、スクリーンショット、レビュアーの指摘</li>
+          <li><strong>結果に責任を持つ</strong> — 誰がタイプしたかに関わらず</li>
+        </ul>
+
+        <h2>導入方法（記事の推奨から抜粋）</h2>
+        <ul>
+          <li>エージェントが実行できるチェックを短い <code>CLAUDE.md</code> に書き、繰り返し出るレビューコメントは <code>REVIEW.md</code> に移す</li>
+          <li>PR テンプレートに「Testing」「Risk」「How to revert」を追加する</li>
+          <li>AI レビュアーは 1 リポジトリから始め、数週間調整してから広げる</li>
+          <li>レビュー往復に上限を設ける</li>
+          <li>リスク階層は変更内容で決め、厳しく始めて根拠をもって緩める</li>
+          <li>インシデントと revert を eval セットにし、レビュアーのプロンプト・ツール・モデルが変わるたびに採点し直す</li>
+          <li><strong>人間の時間を測り、revert 率とインシデント率をガードレールにする</strong></li>
+        </ul>
+
+        <h2>参考</h2>
+        <ul>
+          <li><a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener">How the Claude Code team does code review</a>（2026-10-15）</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>DevOps Insights · デザインサンプル（数値はダミー）</span>
+      <span class="footer-links">
+        <a href="./dora-metrics.html">DORA</a>
+        <a href="./dx-core-4.html">DX Core 4</a>
+        <a href="./space.html">SPACE</a>
+        <a href="./dev-ex.html">DevEx</a>
+        <a href="./ai-code-review.html">Code Review</a>
+      </span>
+    </footer>
+  </body>
+</html>
