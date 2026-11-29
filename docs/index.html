@@ -251,6 +251,7 @@
           <span class="kpi-group-title">AI レビュアーの品質</span>
           <span class="kpi-group-sub">第一に本物のバグを捕まえる、第二にレビューの往復を減らす</span>
         </div>
+        <p class="kpi-group-note"><span class="src-tag src-eval">評価用データ</span> は、答えがわかっている過去の PR(バグ入り / バグなし)にレビュアーを毎日かけて測る試験の結果。<span class="src-tag src-prod">実際の PR</span> は、普段のレビューで実際の PR から測る。</p>
         <div class="kpi-grid">
           <article class="kpi" data-trend="up-good">
             <header class="kpi-head">
@@ -261,7 +262,7 @@
               <div class="kpi-value">71<span class="kpi-unit">%</span></div>
               <span class="delta up">▲ 4pt</span>
             </div>
-            <span class="score-meta">インシデント eval セット 128 件に対して</span>
+            <span class="score-meta"><span class="src-tag src-eval">評価用データ</span>インシデント eval セット 128 件に対して</span>
             <div class="kpi-spark"><canvas class="spark" data-spark="recall" height="36"></canvas></div>
           </article>
 
@@ -274,7 +275,7 @@
               <div class="kpi-value">78<span class="kpi-unit">%</span></div>
               <span class="delta up">▲ 5pt</span>
             </div>
-            <span class="score-meta">1 回のレビュー・修正で通過</span>
+            <span class="score-meta"><span class="src-tag src-prod">実際の PR</span>1 回のレビュー・修正で通過</span>
             <div class="kpi-spark"><canvas class="spark" data-spark="passFirst" height="36"></canvas></div>
           </article>
 
@@ -287,7 +288,7 @@
               <div class="kpi-value">1.32<span class="kpi-unit">回</span></div>
               <span class="delta down good">▼ 0.18回</span>
             </div>
-            <span class="score-meta">平均 (rounds-to-pass)</span>
+            <span class="score-meta"><span class="src-tag src-prod">実際の PR</span>平均 (rounds-to-pass)</span>
             <div class="kpi-spark"><canvas class="spark" data-spark="roundsMean" height="36"></canvas></div>
           </article>
 
@@ -300,7 +301,7 @@
               <div class="kpi-value">1.5<span class="kpi-unit">%</span></div>
               <span class="delta down good">▼ 1.1pt</span>
             </div>
-            <span class="score-meta">収束しないレビュー</span>
+            <span class="score-meta"><span class="src-tag src-prod">実際の PR</span>収束しないレビュー</span>
             <div class="kpi-spark"><canvas class="spark" data-spark="rounds5" height="36"></canvas></div>
           </article>
 
@@ -312,7 +313,7 @@
             <div class="noise-grid">
               <div class="error-budget-chart">
                 <div class="error-budget-chart-head">
-                  <span class="error-budget-chart-title">AI 指摘への反応 (週次・構成比)</span>
+                  <span class="error-budget-chart-title">AI 指摘への反応 (週次・構成比) <span class="src-tag src-prod">実際の PR</span></span>
                   <span class="error-budget-chart-sub">すべての指摘を PR 担当者の反応で分類</span>
                 </div>
                 <div class="error-budget-chart-body">
@@ -326,7 +327,7 @@
                 </ul>
               </div>
               <div class="noise-stat">
-                <span class="error-budget-chart-title">クリーン PR での有害な誤検知</span>
+                <span class="error-budget-chart-title">クリーン PR での有害な誤検知 <span class="src-tag src-eval">評価用データ</span></span>
                 <span class="error-budget-chart-sub">既知のクリーンな PR で、有害な変更につながりかねない指摘をした回数</span>
                 <div class="kpi-row">
                   <div class="kpi-value">2<span class="kpi-unit">件 / 200 PR</span></div>
