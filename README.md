@@ -15,3 +15,4 @@
 - [SPACE Framework](./space.md)
 - [Developer Experience (DevEx)](./dev_ex.md)
 - [DX Core 4](./dx_core_4.md)
+- [AI 時代のコードレビュー(Claude Code チームの事例)](./ai_code_review.md)
